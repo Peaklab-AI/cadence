@@ -69,17 +69,17 @@ export function Select({ label, value, onChange, options, placeholder = "Selectâ
         disabled={disabled}
         onClick={() => setIsOpen((open) => !open)}
         className={cn(
-          "flex w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+          "flex min-h-10 w-full items-center justify-between gap-2 rounded-control border px-3 py-1.5 text-left transition-[border-color,box-shadow] duration-100 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
           disabled
-            ? "cursor-not-allowed bg-slate-50 text-slate-300 ring-1 ring-inset ring-slate-200/70"
+            ? "cursor-not-allowed border-slate-300 bg-slate-50 text-slate-300"
             : isOpen
-              ? "bg-white text-slate-900 ring-2 ring-brand"
-              : "bg-slate-50 text-slate-900 ring-1 ring-inset ring-slate-200/70 hover:bg-slate-100",
+              ? "border-brand bg-white text-slate-900 shadow-sm"
+              : "border-slate-300 bg-white text-slate-900 shadow-sm hover:border-slate-500",
         )}
       >
         {selected ? (
           <span className="min-w-0 flex-1">
-            {selected.sublabel && <span className="block truncate text-xs text-slate-400">{selected.sublabel}</span>}
+            {selected.sublabel && <span className="block truncate text-xs text-slate-500">{selected.sublabel}</span>}
             <span className="flex items-center gap-2">
               <span className="min-w-0 truncate text-base font-medium">{selected.label}</span>
               {selected.badge && (
@@ -90,7 +90,7 @@ export function Select({ label, value, onChange, options, placeholder = "Selectâ
             </span>
           </span>
         ) : (
-          <span className="truncate py-0.5 text-base font-normal text-slate-400">{placeholder}</span>
+          <span className="truncate py-0.5 text-base font-normal text-slate-500">{placeholder}</span>
         )}
         <ChevronDown className={cn("h-5 w-5 shrink-0 text-slate-400 transition-transform", isOpen && "rotate-180")} />
       </button>
@@ -102,7 +102,7 @@ export function Select({ label, value, onChange, options, placeholder = "Selectâ
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.15 }}
-            className="absolute left-0 right-0 top-full z-20 mt-2 max-h-64 overflow-y-auto rounded-xl border border-slate-100 bg-white shadow-xl"
+            className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg"
           >
             {options.length === 0 ? (
               <p className="p-4 text-center text-sm text-slate-400">No options yet</p>
@@ -115,7 +115,7 @@ export function Select({ label, value, onChange, options, placeholder = "Selectâ
                     onChange(option.value);
                     setIsOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 border-b border-slate-50 px-4 py-3 text-left transition-colors last:border-0 hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-slate-100 focus:outline-none focus-visible:bg-slate-100"
                 >
                   <span className="min-w-0 flex-1">
                     {option.sublabel && <span className="block truncate text-xs text-slate-400">{option.sublabel}</span>}
@@ -123,7 +123,7 @@ export function Select({ label, value, onChange, options, placeholder = "Selectâ
                       <span
                         className={cn(
                           "min-w-0 truncate text-base font-medium",
-                          option.value === value ? "text-slate-900" : "text-slate-400",
+                          option.value === value ? "text-slate-900" : "text-slate-600",
                         )}
                       >
                         {option.label}

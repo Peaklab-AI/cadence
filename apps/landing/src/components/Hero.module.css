@@ -1,59 +1,146 @@
-/*
- * Layering for the AnimatedBackground treatment, ported as CSS from
- * agency's AnimatedHero.module.css (no image layer here — Cadence has no
- * per-locale photo — so the z-index bands collapse to two: the ambient
- * grid/beams (z-index: auto) below, everything with .stacked (z-index: 3)
- * above). isolation: isolate makes .heroTop the shared stacking context so
- * .titleGlow's glow and the .stacked content compare against
- * AnimatedBackground correctly instead of each escaping to different
- * ancestors.
- */
-.heroTop {
+/* The inverted hero, ported from peaklab.ai's SiteHero (split form): ink a
+   shade off itself behind paper words, lit from the logo's teal, under a
+   faint dot grid that fades out away from the light. */
+.hero {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
-  /* Extends the grid up behind the fixed NavBar's reserved space, same as
-     agency's .section, so the beams — not a white gap — sit under the bar. */
-  margin-top: calc(-1 * var(--site-nav-height, 0px));
-  padding-top: var(--site-nav-height, 0px);
+  padding-block: 3rem;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 45% 90% at 78% 50%, color-mix(in srgb, var(--site-glow) 30%, transparent), transparent),
+    var(--site-ink-band);
 }
 
-/* Any hero content that needs to independently stack above the ambient
-   grid/beams (z-index: auto) — plain in-flow content would otherwise paint
-   behind a positive-z-index sibling per normal stacking rules. */
-.stacked {
-  position: relative;
-  z-index: 3;
-}
-
-/* Soft brand-gradient glow behind the headline, ported from agency's
-   AnimatedHero.module.css .titleGlow. No z-index/isolation on this wrapper
-   itself — it stays position: relative only, as the containing block for
-   the ::before's inset, so the glow (z-index: 1) stacks against
-   AnimatedBackground's beams via .heroTop's shared context, not trapped
-   locally. */
-.titleGlow {
-  position: relative;
-}
-
-/* z-index: 1 — above the ambient grid/beams (z-index: auto) but below the
-   headline itself (.stacked, z-index: 3), so it reads as light pooling
-   behind the words rather than a wash on top of them. Anchored left-of-
-   center (30% 45%, not 50% 50%) since this hero's copy is left-aligned in
-   its own grid column, not centered like agency's. */
-.titleGlow::before {
+.hero::before {
   content: "";
   position: absolute;
-  inset: -35% -20%;
-  z-index: 1;
-  background: var(--plu-gradient-brand);
-  opacity: 0.6;
-  mask-image: radial-gradient(closest-side at 30% 45%, #000 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(closest-side at 30% 45%, #000 0%, #000 35%, transparent 100%);
+  inset: 0;
+  background: radial-gradient(circle, rgb(255 255 255 / 22%) 1px, transparent 1.5px) 0 0 / 1.5rem 1.5rem;
+  mask-image: radial-gradient(ellipse 65% 90% at 80% 35%, #000, transparent 75%);
   pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 6rem;
+  }
+}
+
+.heroColumn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
 }
 
 .heroTitle {
   max-width: 18ch;
-  margin-bottom: 12px;
+  margin: 0;
+  font-family: var(--plu-font-display);
+  font-size: var(--plu-size-display-1);
+  font-weight: var(--plu-weight-medium);
+  line-height: 1.05;
+  letter-spacing: var(--plu-tracking-display);
+  text-wrap: balance;
+}
+
+.heroBody {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--site-ink-muted);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  line-height: var(--plu-leading-normal);
+  text-wrap: pretty;
+}
+
+.install {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  padding-top: 0.5rem;
+}
+
+.note {
+  margin: 0;
+  color: var(--site-ink-muted);
+  font-size: var(--plu-size-body-sm);
+}
+
+.githubLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--site-ink-muted);
+  font-size: var(--plu-size-body-sm);
+  text-decoration: none;
+  transition: color var(--plu-duration-fast) var(--plu-ease-out);
+}
+
+.githubLink:hover {
+  color: #fff;
+}
+
+.githubLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: var(--plu-radius-xs);
+}
+
+/* A size container, so the screens can switch from a stack to one
+   composition by the room they actually get (Mockup.module.css). */
+.heroStage {
+  container: hero-stage / inline-size;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .heroColumn {
+    display: grid;
+    /* The words and the screens share the width evenly. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .heroText {
+    align-items: flex-start;
+    max-width: 38rem;
+    text-align: left;
+  }
+
+  .install {
+    align-items: flex-start;
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroStage {
+    animation: hero-stage-in 700ms var(--plu-ease-out) 120ms backwards;
+  }
+}
+
+@keyframes hero-stage-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
 }

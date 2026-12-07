@@ -19,22 +19,24 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "font-medium tracking-wide transition-colors flex items-center justify-center gap-2 border-2 border-transparent outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40";
+    "rounded-control font-medium tracking-tight whitespace-nowrap transition-[background-color,border-color,box-shadow] duration-100 ease-out flex items-center justify-center gap-2 border border-transparent outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60";
 
+  // Primary is ink, not the accent (as on peaklab.ai and in Solutions by
+  // peakLab); the secondary "outline" is paper with a hairline.
   const variants = {
-    primary: "bg-brand text-white hover:bg-brand-dark",
-    outline: "border-brand text-brand hover:bg-brand/5",
+    primary: "cta-ink",
+    outline: "border-slate-200 bg-white text-slate-900 shadow-sm hover:border-slate-300 hover:bg-slate-50",
   };
 
   const sizes = {
-    sm: "px-3.5 py-1.5 text-xs rounded-full",
-    md: "px-6 py-2.5 text-sm rounded-full",
+    sm: "h-8 px-3 text-sm",
+    md: "h-10 px-4 text-base",
   };
 
   return (
     <motion.button
-      whileHover={disabled ? undefined : { scale: 1.03 }}
-      whileTap={disabled ? undefined : { scale: 0.97 }}
+      whileTap={disabled ? undefined : { y: 0.5 }}
+      transition={{ duration: 0.12 }}
       disabled={disabled}
       className={cn(base, variants[variant], sizes[size], fullWidth && "w-full", className)}
       {...props}

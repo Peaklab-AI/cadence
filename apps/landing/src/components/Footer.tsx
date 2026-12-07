@@ -1,52 +1,46 @@
-import { Container, Logo, Text } from "@peaklab/ui";
-import appStyles from "../App.module.css";
-import { DiscordIcon } from "./icons";
+import { Logo } from "@peaklab/ui";
+import site from "../styles/site.module.css";
+import styles from "./Footer.module.css";
+import { CadenceMark, DiscordIcon } from "./icons";
 
 /**
- * Hand-assembled from Container/Text primitives rather than @peaklab/ui's
- * `Footer` — that component's contract (logo + description + columns of
- * static href="#" nav links) has no slot for a live Discord link or the
- * peakLab credit link. See docs/plans/landing-page-peaklab-ui-refactor.md.
- *
- * Two-tier layout (main row + a separated legal bar) matches agency's
- * SiteFooter.tsx pattern, restyled onto the same content as before.
- *
- * The peakLab credit uses peaklab-ui's own `Logo` (variant="lockup-light")
- * rather than a hand-copied mark + text wordmark, so it always tracks
- * peaklab-ui's current brand gradient instead of drifting out of sync on
- * rebrands, and the "peakLab" wordmark renders as real SVG glyph paths
- * instead of text (avoids inheriting the page's font/underline).
+ * A surface band under a hairline, as peaklab.ai's footer: Cadence and a
+ * line about it on the leading edge, Discord and the peakLab credit on the
+ * trailing one, then the legal line under a rule. The credit uses
+ * @peaklab/ui's own `Logo`, so it always tracks the current peakLab
+ * lockup.
  */
 export function Footer() {
   return (
-    <footer>
-      <Container as="div" size="max" gutter className={appStyles.footerSection}>
-        <div className={appStyles.footerRow}>
-          <Text as="p" variant="small">
+    <footer className={styles.footer}>
+      <div className={`${site.column} ${styles.main}`}>
+        <div className={styles.about}>
+          <span className={styles.name}>
+            <CadenceMark size={22} />
+            Cadence
+          </span>
+          <p className={styles.line}>
             Cadence keeps everything in one file on your Mac, with no account, no server, nothing tracked but your
             own hours.
-          </Text>
+          </p>
+        </div>
 
-          <a className={appStyles.discordCta} href="https://discord.gg/K8SAABhaQ" target="_blank" rel="noopener">
+        <div className={styles.side}>
+          <a className={site.textLink} href="https://discord.gg/K8SAABhaQ" target="_blank" rel="noopener">
             <DiscordIcon size={16} />
             Chat with us on Discord
           </a>
-
-          <span className={appStyles.peaklabCredit}>
-            <span className={appStyles.peaklabCreditLabel}>Developed by</span>
-            <a className={appStyles.peaklabLink} href="https://peaklab.ai" target="_blank" rel="noopener">
+          <span className={styles.credit}>
+            <span className={styles.creditLabel}>Developed by</span>
+            <a className={styles.peaklabLink} href="https://peaklab.ai" target="_blank" rel="noopener">
               <Logo variant="lockup-light" height={24} />
             </a>
           </span>
         </div>
-      </Container>
+      </div>
 
-      <div className={appStyles.legalBar}>
-        <Container size="max" className={appStyles.legalInner}>
-          <Text as="p" variant="small" className={appStyles.footerMeta}>
-            © 2026 PEAKLAB LIMITED. All rights reserved.
-          </Text>
-        </Container>
+      <div className={`${site.column} ${styles.legal}`}>
+        <p className={styles.legalText}>© 2026 PEAKLAB LIMITED. All rights reserved.</p>
       </div>
     </footer>
   );

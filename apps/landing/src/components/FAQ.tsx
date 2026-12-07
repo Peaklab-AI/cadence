@@ -1,4 +1,5 @@
-import { Accordion, Container, SectionHeader } from "@peaklab/ui";
+import { Accordion } from "@peaklab/ui";
+import site from "../styles/site.module.css";
 import styles from "./FAQ.module.css";
 
 /**
@@ -57,11 +58,13 @@ const FAQ_JSON_LD = {
 
 export function FAQ() {
   return (
-    <section id="faq" className={styles.section}>
-      <Container size="max">
-        <SectionHeader title="Frequently asked questions" />
-        <Accordion items={FAQ_ITEMS} className={styles.accordion} />
-      </Container>
+    <section id="faq" className={`${site.band} ${site.ruled}`}>
+      <div className={`${site.column} ${site.columnNarrow} ${styles.column}`}>
+        <div className={site.intro}>
+          <h2 className={site.sectionTitle}>Frequently asked questions</h2>
+        </div>
+        <Accordion items={FAQ_ITEMS} />
+      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }} />
     </section>
   );

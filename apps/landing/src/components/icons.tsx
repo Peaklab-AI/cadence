@@ -1,3 +1,4 @@
+import { useId } from "react";
 /**
  * Small brand/glyph SVGs specific to this page — not part of @peaklab/ui.
  * Kept as inline components (rather than static assets) so gradients/
@@ -6,8 +7,11 @@
  * rather than here, so it stays in sync with peaklab-ui's brand colors.
  */
 
-/** Cadence's own gradient "sweep" app icon — product identity, distinct from the peakLab mark below. */
+/** Cadence's own "sweep" app icon, drawn in the peakLab logo's gradient (teal-deep → teal → spring). */
 export function CadenceMark({ size = 72 }: { size?: number }) {
+  // Each instance gets its own gradient/filter ids: several marks share a
+  // page, and a shared id breaks every mark once the first one is hidden.
+  const id = useId().replace(/:/g, "");
   return (
     <svg
       width={size}
@@ -18,20 +22,20 @@ export function CadenceMark({ size = 72 }: { size?: number }) {
       style={{ overflow: "visible" }}
     >
       <defs>
-        <linearGradient id="cadence-sweep" x1="16" y1="5" x2="5" y2="16" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00E5FF" />
-          <stop offset="50%" stopColor="#2979FF" />
-          <stop offset="100%" stopColor="#B388FF" />
+        <linearGradient id={`${id}-sweep`} x1="16" y1="5" x2="5" y2="16" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#57DC79" />
+          <stop offset="50%" stopColor="#15C6B0" />
+          <stop offset="100%" stopColor="#0982A5" />
         </linearGradient>
-        <filter id="cadence-shadow" x="-30%" y="-30%" width="160%" height="160%">
+        <filter id={`${id}-shadow`} x="-30%" y="-30%" width="160%" height="160%">
           <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#0F172A" floodOpacity="0.18" />
         </filter>
       </defs>
-      <circle cx="16" cy="16" r="13" fill="none" stroke="#2563EB" strokeOpacity="0.18" strokeWidth="1.5" />
-      <g filter="url(#cadence-shadow)">
-        <path d="M 16 5 A 11 11 0 1 1 5 16" fill="none" stroke="url(#cadence-sweep)" strokeWidth="6.5" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="13" fill="none" stroke="#0E7C86" strokeOpacity="0.18" strokeWidth="1.5" />
+      <g filter={`url(#${id}-shadow)`}>
+        <path d="M 16 5 A 11 11 0 1 1 5 16" fill="none" stroke={`url(#${id}-sweep)`} strokeWidth="6.5" strokeLinecap="round" />
       </g>
-      <circle cx="16" cy="5" r="1.8" fill="#2563EB" />
+      <circle cx="16" cy="5" r="1.8" fill="#0E7C86" />
     </svg>
   );
 }

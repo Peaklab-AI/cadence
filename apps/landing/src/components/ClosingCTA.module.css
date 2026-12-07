@@ -1,42 +1,64 @@
-.section {
-  padding: 0 var(--plu-gutter) var(--plu-section-y);
+/* A banner, not a tall pause: a little shorter than an ordinary band.
+   (Doubled class: it must win over site.band's padding.) */
+.closing.closing {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
-.card {
-  background: var(--plu-gradient-brand);
-  border-radius: var(--plu-radius-2xl);
-  padding: clamp(48px, 8vw, 84px) clamp(24px, 6vw, 56px);
-  text-align: center;
+.closing {
+  border-top: 1px solid var(--plu-border-subtle);
+  background:
+    radial-gradient(ellipse at 100% 130%, color-mix(in srgb, var(--site-tint-teal) 85%, transparent), transparent 65%),
+    var(--plu-color-paper);
+}
+
+/* Words first, then the action under them; side by side from 900px. */
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* The closing line's title: a section title's look, without the corner
+   square (it is a closing line, not a titled section). */
+.title {
+  margin: 0;
+  font-family: var(--plu-font-display);
+  font-size: var(--plu-size-h2);
+  font-weight: var(--plu-weight-medium);
+  line-height: var(--plu-leading-snug);
+  letter-spacing: var(--plu-tracking-heading);
 }
 
 .body {
-  margin: var(--plu-space-4) auto var(--plu-space-6);
-  max-width: 34em;
-  color: var(--plu-color-ink);
-  opacity: 0.72;
+  max-width: 36rem;
 }
 
-.actions {
+.side {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.githubLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--plu-space-2);
-  margin-top: var(--plu-space-4);
-  color: var(--plu-color-ink);
-  opacity: 0.6;
-  transition: var(--plu-transition-control);
-}
+@media (min-width: 900px) {
+  .column {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
 
-.githubLink:hover {
-  opacity: 0.85;
-}
-
-.githubLink:focus-visible {
-  outline: 2px solid var(--plu-focus-ring);
-  outline-offset: 3px;
-  border-radius: var(--plu-radius-xs);
+  .side {
+    align-items: flex-end;
+  }
 }

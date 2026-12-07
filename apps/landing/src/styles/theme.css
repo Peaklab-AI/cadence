@@ -1,0 +1,196 @@
+/* The site's theme: the peakLab look, as peaklab.ai wears it (ported from
+   the agency repo's src/styles/theme.css, which itself takes the look of
+   "Solutions by peakLab", the Bigfoot repo's apps/web/src/base/tokens),
+   laid over @peaklab/ui's tokens. Keep this in step with agency's copy when
+   the brand moves. A cool slate
+   neutral ramp, one teal accent taken from the logo, Work Sans at regular and medium only,
+   soft two-layer shadows. Loaded after @peaklab/ui/styles-core.css (see
+   index.css), so every @peaklab/ui component picks these up; the vendored
+   package itself is untouched.
+
+   The accent is the logo's teal, a step deeper so white text on it passes
+   AA (--site-accent). The logo's gradient itself (--plu-gradient-mark)
+   still only marks structure: the square in a titled section's top corner
+   (--site-mark-gradient below). The ink bands are lit from the logo's own
+   teal (--site-glow). This replaced the product's indigo accent.
+
+   Buttons are not the accent: a primary button is ink on paper
+   (--plu-action-primary) and paper on the ink bands (the inverse variant).
+   Teal is for links, icons, focus and light. */
+:root {
+  /* Neutrals */
+  --plu-color-paper: #ffffff;
+  --plu-color-paper-2: #f8fafc;
+  --plu-color-paper-3: #f1f5f9;
+  --plu-color-ink: #0f172a;
+  --plu-color-ink-deep: #0f172a;
+  --plu-color-ink-hover: #1e293b;
+  --plu-color-ink-muted: #475569;
+  --plu-color-ink-faint: #64748b;
+  --plu-color-ink-disabled: #94a3b8;
+  --plu-color-line: #e2e8f0;
+  --plu-color-line-strong: #cbd5e1;
+
+  /* The accent family, on the names @peaklab/ui reads for it. */
+  --plu-color-mint: #7fdccf;
+  --plu-color-mint-tint: #ccf3ee;
+  --plu-color-mint-wash: #e9f8f6;
+  --plu-color-mint-deep: #0e7c86;
+  --plu-color-butter: #fde68a;
+  --plu-color-butter-tint: #fef3c7;
+  --plu-color-butter-wash: #fffbeb;
+  --plu-color-butter-deep: #92400e;
+  --plu-color-sky: #bae6fd;
+  --plu-color-sky-wash: #e0f2fe;
+
+  /* Status */
+  --plu-color-success: #15803d;
+  --plu-color-warning: #92400e;
+  --plu-color-danger: #b91c1c;
+  --plu-color-danger-wash: #fef2f2;
+
+  --plu-text-inverse-secondary: color-mix(in srgb, #ffffff 76%, #0f172a);
+  --plu-border-subtle: #e2e8f0;
+  --plu-border-strong: #cbd5e1;
+  --plu-border-inverse: rgb(255 255 255 / 16%);
+
+  --plu-action-primary: #0f172a;
+  --plu-action-primary-hover: #1e293b;
+  --plu-action-on-primary: #ffffff;
+  --plu-focus-ring: rgb(14 124 134 / 35%);
+  --plu-focus-outline: #0e7c86;
+
+  --plu-gradient-brand: linear-gradient(150deg, #ccf3ee, color-mix(in srgb, #ccf3ee 35%, #f8fafc));
+  --plu-gradient-brand-soft: linear-gradient(150deg, #e9f8f6, #f8fafc);
+
+  /* Type: medium is the heaviest weight on the site. Size, colour and
+     tracking carry emphasis. */
+  --plu-weight-semibold: 500;
+  --plu-weight-bold: 500;
+  --plu-size-display-1: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  --plu-size-display-2: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --plu-size-h1: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --plu-size-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --plu-size-h3: 1.5rem;
+  --plu-size-h4: 1.125rem;
+  --plu-size-body-lg: 1.125rem;
+  --plu-size-body: 1rem;
+  --plu-size-body-sm: 0.875rem;
+  --plu-size-caption: 0.8125rem;
+  --plu-size-label: 0.75rem;
+  --plu-leading-tight: 1.05;
+  --plu-leading-snug: 1.2;
+  --plu-leading-normal: 1.5;
+  --plu-leading-relaxed: 1.55;
+  --plu-tracking-display: -0.02em;
+  --plu-tracking-heading: -0.02em;
+  --plu-tracking-label: 0.08em;
+
+  /* Layout */
+  /* Full width in practice: content only stops growing past a ~1900px window. */
+  --plu-container-max: 120rem;
+  --plu-container-narrow: 46rem;
+  --plu-gutter: var(--site-gutter);
+  --plu-gutter-mobile: 1rem;
+  --plu-section-y: var(--site-band);
+  --plu-section-y-tight: var(--site-band);
+  --plu-card-padding: 1.5rem;
+  --plu-card-gap: var(--site-gap);
+
+  /* Radii: 6/8/12 for small things, 24 for a card. Only controls take the
+     squircle. */
+  --plu-radius-xs: 4px;
+  --plu-radius-sm: 6px;
+  --plu-radius-md: 8px;
+  --plu-radius-lg: 12px;
+  --plu-radius-xl: 24px;
+  --plu-radius-2xl: 24px;
+  --plu-radius-control: 12px;
+  --plu-corner-shape-surface: round;
+  --plu-control-height-sm: 2rem;
+  --plu-control-height-md: 2.5rem;
+  --plu-control-height-lg: 3rem;
+
+  /* Elevation: a tight contact shadow plus a soft ambient one. */
+  --plu-shadow-card: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 1px rgb(15 23 42 / 4%);
+  --plu-shadow-raised: 0 1px 3px rgb(15 23 42 / 6%), 0 6px 16px rgb(15 23 42 / 10%);
+  --plu-shadow-overlay: 0 12px 32px rgb(15 23 42 / 16%);
+  --site-shadow-xl: 0 24px 48px rgb(15 23 42 / 20%);
+
+  --plu-duration-base: 200ms;
+
+  /* The page's rhythm: every band's padding, every grid's gap and every
+     card's corner come from these, so the pages stay in step. */
+  --site-header-height: 4.25rem;
+  --site-gutter: 1rem;
+  --site-band: 3rem;
+  --site-intro-gap: 1.75rem;
+  --site-gap: 1.5rem;
+  --site-card-radius: 24px;
+
+  /* The accent by its own name, for the site's CSS. */
+  --site-accent: #0e7c86;
+  --site-accent-strong: #0b5f68;
+  --site-accent-soft: #e9f8f6;
+  /* The light behind the ink bands: the logo's teal, undarkened. */
+  --site-glow: #15c6b0;
+  /* A trace of the logo's gradient in the buttons' fills: blue-teal at one
+     end, green at the other, mixed into the ink of a primary button so it
+     still reads as black. The paper (inverse) button is plain white. */
+  --site-cta-ink: linear-gradient(100deg, color-mix(in srgb, #0982a5 34%, #0f172a) 0%, color-mix(in srgb, #15c6b0 16%, #0f172a) 55%, color-mix(in srgb, #57dc79 22%, #0f172a) 100%);
+  --site-cta-ink-hover: linear-gradient(100deg, color-mix(in srgb, #0982a5 46%, #0f172a) 0%, color-mix(in srgb, #15c6b0 26%, #0f172a) 55%, color-mix(in srgb, #57dc79 32%, #0f172a) 100%);
+  /* The logo's gradient, for the square in a titled section's corner. */
+  --site-mark-gradient: var(--plu-gradient-mark);
+  /* The side of that square. */
+  --site-mark: 2.25rem;
+  /* The air between the square and the title that starts after it. */
+  --site-mark-gap: 0.75rem;
+  --site-ink-band: color-mix(in srgb, #ffffff 8%, #0f172a);
+  --site-ink-muted: color-mix(in srgb, #ffffff 76%, #0f172a);
+
+  /* Stage tints: background and ink pairs behind illustrations and icons. */
+  --site-tint-indigo: #e0e7ff;
+  --site-tint-indigo-ink: #3730a3;
+  --site-tint-teal: #ccfbf1;
+  --site-tint-teal-ink: #0f766e;
+  --site-tint-amber: #fef3c7;
+  --site-tint-amber-ink: #92400e;
+  --site-tint-sky: #e0f2fe;
+  --site-tint-sky-ink: #0369a1;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --plu-radius-control: 16px;
+    --plu-radius-lg: 12px;
+    --plu-radius-xl: 24px;
+    --plu-radius-2xl: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    /* A slim gutter: the page reads as full width, with just enough air
+       that nothing touches the window's edge (24px at 768, 36px at 1440,
+       40px from 1600). */
+    --site-gutter: clamp(1.5rem, 2.5vw, 2.5rem);
+    --site-band: 4.5rem;
+    --site-intro-gap: 2.25rem;
+    --site-mark: 3rem;
+  }
+}
+
+/* The buttons' trace of the logo's gradient (see --site-cta-* above). The
+   fill runs under the border, so there is no solid edge around it. */
+.primary__Button,
+.primary__IconButton {
+  background-image: var(--site-cta-ink);
+  background-origin: border-box;
+  border-color: transparent;
+}
+
+.primary__Button:hover,
+.primary__IconButton:hover {
+  background-image: var(--site-cta-ink-hover);
+  border-color: transparent;
+}

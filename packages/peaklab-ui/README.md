@@ -5,7 +5,7 @@ This is a vendored copy of `@peaklab/ui`'s **built `dist` output**, checked into
 (Vercel, CI, or anyone else who doesn't also have `peaklab-ui` checked out as a
 sibling directory).
 
-- Vendored from: `peaklab-ui` @ v1.0.1, commit `433367f` ("revamp"), copied 2026-08-26.
+- Vendored from: `peaklab-ui` @ v1.0.1, commit `5c803a3` ("Logo: tighter, pixel-snapped gap between mark and wordmark"), built from a clean checkout of that commit and copied 2026-12-07.
 - Source of truth remains the `peaklab-ui` repo — this package has no `src/`,
   only the pre-built `dist/`. Do not hand-edit files under `dist/`.
 - See `docs/decisions/0002-landing-page-peaklab-ui.md` for why `apps/landing`

@@ -130,7 +130,7 @@ export function ProjectForm({ clients, project, onSaved, onDeleted }: Props) {
             <button
               type="button"
               onClick={() => setAddingClient(true)}
-              className="flex shrink-0 items-center justify-center rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-50 hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="flex shrink-0 items-center justify-center rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-50 hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               aria-label="Add client"
             >
               <Plus size={18} />
@@ -168,7 +168,7 @@ export function ProjectForm({ clients, project, onSaved, onDeleted }: Props) {
           <select
             value={currencySelect}
             onChange={(e) => setCurrencySelect(e.currentTarget.value)}
-            className="w-32 shrink-0 rounded-xl border-0 bg-slate-50 px-3 py-3 text-base font-medium text-slate-900 ring-1 ring-inset ring-slate-200/70 transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand"
+            className="w-32 shrink-0 h-10 rounded-control border border-slate-300 bg-white px-3 text-base font-medium text-slate-900 shadow-sm transition-[border-color,box-shadow] duration-100 hover:border-slate-500 focus:border-brand focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <option value="">Currency</option>
             {CURRENCY_OPTIONS.map((option) => (

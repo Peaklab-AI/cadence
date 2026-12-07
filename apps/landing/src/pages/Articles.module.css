@@ -1,5 +1,7 @@
+/* The gutter is on the Container, so the closing banner below runs the
+   window's full width. */
 .page {
-  padding: var(--plu-section-y-tight) var(--plu-gutter) 0;
+  padding-top: var(--plu-section-y-tight);
 }
 
 .grid {

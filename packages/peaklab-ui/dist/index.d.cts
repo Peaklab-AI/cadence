@@ -128,8 +128,9 @@ type TextPadding = Padding;
 interface TextProps extends React.HTMLAttributes<HTMLParagraphElement> {
     as?: "p" | "span" | "div";
     variant?: "body" | "lead" | "small" | "muted" | "none";
-    /** Sets the `text-wrap` mode. `"pretty"` avoids ragged lines and orphans. */
-    wrap?: "pretty";
+    /** Sets the `text-wrap` mode. `"pretty"` avoids ragged lines and orphans;
+     *  `"balance"` evens out line lengths (best for short blocks like a lead paragraph). */
+    wrap?: "pretty" | "balance";
     padding?: TextPadding;
 }
 declare const Text: React.ForwardRefExoticComponent<TextProps & React.RefAttributes<HTMLElement>>;
@@ -137,8 +138,9 @@ declare const Text: React.ForwardRefExoticComponent<TextProps & React.RefAttribu
 interface TitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
     as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
     variant?: "hero" | "subhero" | "section" | "subsection" | "card" | "subtitle" | "item" | "micro" | "none";
-    /** Sets the `text-wrap` mode. `"pretty"` avoids ragged lines and orphans. */
-    wrap?: "pretty";
+    /** Sets the `text-wrap` mode. `"pretty"` avoids ragged lines and orphans;
+     *  `"balance"` evens out line lengths (best for short headings). */
+    wrap?: "pretty" | "balance";
     padding?: Padding;
 }
 declare const Title: React.ForwardRefExoticComponent<TitleProps & React.RefAttributes<HTMLHeadingElement>>;

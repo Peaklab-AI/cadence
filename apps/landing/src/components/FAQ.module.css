@@ -1,8 +1,11 @@
-.section {
-  background: var(--plu-surface-page);
-  padding: var(--plu-section-y) var(--plu-gutter);
+/* A reading column, held to the leading edge so its intro lines up with
+   every other section's. */
+.column {
+  margin-inline: 0;
 }
 
-.accordion {
-  margin-top: var(--plu-space-12);
+@media (min-width: 1024px) {
+  .column {
+    margin-inline-start: max(0px, calc((100% - var(--plu-container-max)) / 2));
+  }
 }

@@ -8,11 +8,12 @@ export interface BadgeProps extends HTMLMotionProps<"span"> {
 }
 
 const colorStyles: Record<NonNullable<BadgeProps["colorScheme"]>, string> = {
-  brand: "bg-blue-50 text-blue-700 ring-blue-600/10",
-  success: "bg-emerald-50 text-emerald-700 ring-emerald-600/10",
-  warning: "bg-amber-50 text-amber-700 ring-amber-600/10",
-  gray: "bg-slate-100 text-slate-600 ring-slate-600/10",
-  violet: "bg-violet-50 text-violet-700 ring-violet-600/10",
+  // Background + ink tone pairs, the same ones Solutions by peakLab uses.
+  brand: "bg-blue-100 text-blue-800 ring-blue-800/10",
+  success: "bg-green-100 text-green-800 ring-green-800/10",
+  warning: "bg-amber-100 text-amber-800 ring-amber-800/10",
+  gray: "bg-slate-100 text-slate-700 ring-slate-700/10",
+  violet: "bg-violet-100 text-violet-800 ring-violet-800/10",
 };
 
 export function Badge({ colorScheme = "gray", className, children, ...props }: BadgeProps) {

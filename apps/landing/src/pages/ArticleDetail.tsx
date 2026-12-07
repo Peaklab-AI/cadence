@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { Link as RouterLink, Navigate, useParams } from "react-router-dom";
 import { Container, Tag, Title } from "@peaklab/ui";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
@@ -6,6 +6,14 @@ import { articles } from "../data/articleData";
 import { ClosingCTA } from "../components/ClosingCTA";
 import { SEO } from "../components/SEO";
 import styles from "./ArticleDetail.module.css";
+
+// One lazy component per article, created once at module load (not during
+// render, which would remount the article on every render). Keyed by slug,
+// so navigating between two article routes (which re-renders this component
+// rather than remounting it) picks up the new content.
+const ARTICLE_CONTENT: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntries(
+  articles.map((a) => [a.slug, lazy(() => import(`../content/articles/${a.slug}.tsx`))]),
+);
 
 export function ArticleDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -16,13 +24,9 @@ export function ArticleDetail() {
       )
     : "";
 
-  // Dynamically loaded per slug so navigating between two article routes
-  // (which re-renders this component rather than remounting it, since both
-  // match the same /articles/:slug route) picks up the new content instead
-  // of holding onto a stale lazy() reference.
-  const Content = useMemo(() => lazy(() => import(`../content/articles/${slug}.tsx`)), [slug]);
+  const Content = article ? ARTICLE_CONTENT[article.slug] : undefined;
 
-  if (!article) {
+  if (!article || !Content) {
     return <Navigate to="/articles" replace />;
   }
 
@@ -40,7 +44,7 @@ export function ArticleDetail() {
         }}
       />
 
-      <Container size="max">
+      <Container size="max" gutter>
         <RouterLink to="/articles" className={styles.backLink}>
           <ArrowLeft size={16} />
           Back to articles

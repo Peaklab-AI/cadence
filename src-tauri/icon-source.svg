@@ -1,9 +1,9 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
         <linearGradient id="c-sweep" x1="16" y1="5" x2="5" y2="16" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#00E5FF" />
-            <stop offset="50%" stop-color="#2979FF" />
-            <stop offset="100%" stop-color="#B388FF" />
+            <stop offset="0%" stop-color="#57DC79" />
+            <stop offset="50%" stop-color="#15C6B0" />
+            <stop offset="100%" stop-color="#0982A5" />
         </linearGradient>
 
         <filter id="c-shadow" x="-30%" y="-30%" width="160%" height="160%">
@@ -11,7 +11,7 @@
         </filter>
     </defs>
 
-    <circle cx="16" cy="16" r="13" fill="none" stroke="#2563EB" stroke-opacity="0.18" stroke-width="1.5" />
+    <circle cx="16" cy="16" r="13" fill="none" stroke="#0E7C86" stroke-opacity="0.18" stroke-width="1.5" />
 
     <path
         d="M 16 5 A 11 11 0 1 1 5 16"
@@ -22,5 +22,5 @@
         filter="url(#c-shadow)"
     />
 
-    <circle cx="16" cy="5" r="1.8" fill="#2563EB" />
+    <circle cx="16" cy="5" r="1.8" fill="#0E7C86" />
 </svg>

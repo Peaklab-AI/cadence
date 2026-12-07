@@ -39,7 +39,7 @@ export function ConfirmPrompt() {
             cy="32"
             r={RING_RADIUS}
             fill="none"
-            stroke="#2563EB"
+            stroke="#0E7C86"
             strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray={RING_CIRCUMFERENCE}
@@ -47,12 +47,12 @@ export function ConfirmPrompt() {
             transition={{ duration: 0.4, ease: "linear" }}
           />
         </svg>
-        <span className="font-display text-lg font-semibold leading-none tabular-nums text-slate-900">{secondsLeft ?? ""}</span>
+        <span className="font-display text-lg font-medium leading-none tabular-nums text-slate-900">{secondsLeft ?? ""}</span>
       </div>
 
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Still working on</p>
-        <p className="mt-1 font-display text-xl font-semibold text-slate-900">
+        <p className="mt-1 font-display text-xl font-medium tracking-tighter text-slate-900">
           {project?.name ?? "this project"}
           {client ? <span className="font-normal text-slate-500"> — {client.name}</span> : ""}?
         </p>
