@@ -1,5 +1,7 @@
+/* The gutter is on the Container, so the closing banner below runs the
+   window's full width. */
 .page {
-  padding: var(--plu-section-y-tight) var(--plu-gutter) 0;
+  padding-top: var(--plu-section-y-tight);
 }
 
 .backLink {
@@ -36,8 +38,8 @@
 .title {
   margin: 0 0 20px;
   font-size: var(--plu-size-h1);
-  font-weight: var(--plu-weight-bold);
-  letter-spacing: var(--plu-tracking-display);
+  font-weight: var(--plu-weight-medium);
+  letter-spacing: var(--plu-tracking-heading);
   line-height: 1.15;
   color: var(--plu-text-primary);
   text-wrap: balance;

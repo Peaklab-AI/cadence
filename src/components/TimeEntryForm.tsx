@@ -142,7 +142,7 @@ export function TimeEntryForm({ entry, projects, clients, defaultProjectId, defa
           type="date"
           value={date}
           onChange={(e) => setDate(e.currentTarget.value)}
-          className="block w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-base text-slate-900 ring-1 ring-inset ring-slate-200/70 transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand"
+          className="block h-10 w-full rounded-control border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm transition-[border-color,box-shadow] duration-100 placeholder:text-slate-500 hover:border-slate-500 focus:border-brand focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         />
       </div>
 
@@ -154,7 +154,7 @@ export function TimeEntryForm({ entry, projects, clients, defaultProjectId, defa
             type="time"
             value={startTime}
             onChange={(e) => setStartTime(e.currentTarget.value)}
-            className="block w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-base text-slate-900 ring-1 ring-inset ring-slate-200/70 transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand"
+            className="block h-10 w-full rounded-control border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm transition-[border-color,box-shadow] duration-100 placeholder:text-slate-500 hover:border-slate-500 focus:border-brand focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
         </div>
         <div className="flex-1">
@@ -164,7 +164,7 @@ export function TimeEntryForm({ entry, projects, clients, defaultProjectId, defa
             type="time"
             value={endTime}
             onChange={(e) => setEndTime(e.currentTarget.value)}
-            className="block w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-base text-slate-900 ring-1 ring-inset ring-slate-200/70 transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand"
+            className="block h-10 w-full rounded-control border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm transition-[border-color,box-shadow] duration-100 placeholder:text-slate-500 hover:border-slate-500 focus:border-brand focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
         </div>
       </div>

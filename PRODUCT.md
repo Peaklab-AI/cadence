@@ -40,7 +40,7 @@ Not another browser tab or dashboard to babysit. Where most time trackers are we
 - Product name: **Cadence**. Publisher: Peaklab Limited (MIT licensed).
 - Tagline: "A menu bar time tracker for people who bill by the hour, day, or week."
 - Marketing site: cadence.peaklab.ai (`apps/landing` in this repo). Community: Discord.
-- Existing brand blue (`brand` token, `#2563EB`) and the Inter typeface are already in use across the app shell and marketing site.
+- Wears the peakLab brand, shared with peaklab.ai and Solutions by peakLab: the logo's teal accent (`brand` token, `#0E7C86`), ink primary buttons, Work Sans at 400/500, and the Cadence mark drawn in the peakLab logo gradient. See DESIGN.md.
 
 ## Evidence on Hand
 

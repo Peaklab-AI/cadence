@@ -1,0 +1,92 @@
+.footer {
+  border-top: 1px solid var(--plu-border-subtle);
+  background-color: var(--plu-color-paper-2);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 3rem 2.5rem;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 32rem;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--plu-text-primary);
+  font-size: 1.125rem;
+  font-weight: var(--plu-weight-medium);
+  letter-spacing: -0.03em;
+}
+
+.line {
+  margin: 0;
+  color: var(--plu-text-secondary);
+  font-size: var(--plu-size-body-sm);
+  line-height: var(--plu-leading-normal);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: var(--plu-size-body-sm);
+}
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.creditLabel {
+  color: var(--plu-text-tertiary);
+}
+
+.peaklabLink {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--plu-duration-fast) var(--plu-ease-out);
+}
+
+.peaklabLink:hover {
+  opacity: 0.75;
+}
+
+.peaklabLink:focus-visible {
+  outline: 2px solid var(--plu-focus-outline);
+  outline-offset: 3px;
+  border-radius: var(--plu-radius-xs);
+}
+
+.legal {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--plu-border-subtle);
+}
+
+.legalText {
+  margin: 0;
+  color: var(--plu-text-tertiary);
+  font-size: var(--plu-size-caption);
+}
+
+@media (min-width: 768px) {
+  .main {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .side {
+    align-items: flex-end;
+  }
+}

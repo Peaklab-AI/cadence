@@ -84,7 +84,7 @@ export function TrackerControls({
           <button
             type="button"
             onClick={onNewProject}
-            className="rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             aria-label="New project"
           >
             <Plus size={16} />
@@ -92,7 +92,7 @@ export function TrackerControls({
           <button
             type="button"
             onClick={onOpenHistory}
-            className="rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             aria-label="History"
           >
             <History size={16} />
@@ -100,7 +100,7 @@ export function TrackerControls({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             aria-label="Settings"
           >
             <Settings size={16} />
@@ -112,7 +112,7 @@ export function TrackerControls({
         <div aria-hidden />
 
         <div className="flex min-w-0 flex-col items-center gap-0.5">
-          <span className="font-display text-5xl font-semibold tabular-nums tracking-tight text-slate-900">
+          <span className="font-display text-5xl font-medium tabular-nums tracking-tighter text-slate-900">
             {elapsed}
           </span>
           {/* Always rendered (just hidden when empty) so the clock never
@@ -127,13 +127,13 @@ export function TrackerControls({
           type="button"
           onClick={isTracking ? onPause : onStart}
           disabled={!canToggle}
-          whileHover={canToggle ? { scale: 1.03 } : undefined}
-          whileTap={canToggle ? { scale: 0.97 } : undefined}
+          whileTap={canToggle ? { y: 0.5 } : undefined}
+          transition={{ duration: 0.12 }}
           className={cn(
-            "flex h-14 w-14 shrink-0 items-center justify-center justify-self-end rounded-full border-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40",
+            "flex h-14 w-14 shrink-0 items-center justify-center justify-self-end rounded-full border-2 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40",
             isTracking
               ? "border-red-500 text-red-500 hover:bg-red-50"
-              : cn("border-transparent bg-brand text-white hover:bg-brand-dark", canStart && "shadow-lg shadow-brand/25"),
+              : cn("cta-ink border-transparent", canStart && "shadow-md"),
           )}
           aria-label={isTracking ? "Pause" : "Start"}
         >

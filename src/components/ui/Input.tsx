@@ -17,8 +17,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({ className, labe
         id={inputId}
         ref={ref}
         className={cn(
-          "block w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-base text-slate-900 ring-1 ring-inset ring-slate-200/70 transition-all placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand",
-          props.disabled && "cursor-not-allowed bg-slate-50 text-slate-400",
+          "block h-10 w-full rounded-control border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm transition-[border-color,box-shadow] duration-100 placeholder:text-slate-500 hover:border-slate-500 focus:border-brand focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+          props.disabled && "cursor-not-allowed bg-slate-50 text-slate-400 shadow-none hover:border-slate-300",
         )}
         {...props}
       />

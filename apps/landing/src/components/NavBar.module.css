@@ -1,15 +1,92 @@
+/* A sticky paper bar under a hairline, as on peaklab.ai. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--plu-border-subtle);
+  background-color: color-mix(in srgb, var(--plu-color-paper) 92%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: calc(var(--plu-container-max) + 2 * var(--site-gutter));
+  height: var(--site-header-height);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
 .logo {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: var(--plu-space-2);
-  font-family: var(--plu-font-display);
-  font-weight: var(--plu-weight-semibold);
-  font-size: var(--plu-size-body-lg);
+  gap: 0.5rem;
   color: var(--plu-text-primary);
+  font-family: var(--plu-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--plu-weight-medium);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--plu-focus-outline);
+  outline-offset: 4px;
+  border-radius: var(--plu-radius-sm);
 }
 
 .mark {
   display: inline-flex;
   transform-origin: center;
   will-change: transform;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Quiet text links; the current one sits on accent-soft. */
+.link {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--plu-radius-md);
+  color: var(--plu-text-secondary);
+  font-size: var(--plu-size-body-sm);
+  font-weight: var(--plu-weight-medium);
+  text-decoration: none;
+  transition: var(--plu-transition-control);
+}
+
+.link:hover {
+  background-color: var(--plu-color-paper-3);
+  color: var(--plu-text-primary);
+}
+
+.link[aria-current="page"] {
+  background-color: var(--site-accent-soft);
+  color: var(--site-accent-strong);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--plu-focus-outline);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 639px) {
+  .links {
+    display: none;
+  }
 }

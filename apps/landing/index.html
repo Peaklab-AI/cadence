@@ -13,9 +13,9 @@
     <link rel="canonical" href="https://cadence.peaklab.ai/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- peaklab-ui ships one light (paper/ink) theme with no automatic OS
-         dark-mode switch, so the page background is always this color. -->
-    <meta name="theme-color" content="#fafaf7" />
+    <!-- One light theme (white paper, slate ink), so the page background is
+         always this color. -->
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:title" content="Cadence | Free, Open Source Time Tracker for Freelance Billing" />
     <meta
@@ -65,11 +65,9 @@
       }
     </script>
 
-    <!-- Space Grotesk / Source Sans 3 / IBM Plex Mono are loaded from Google Fonts
-         by @peaklab/ui/styles.css itself (see src/main.tsx); this hint just
-         warms the connection before that stylesheet finishes parsing. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Work Sans is self-hosted (see src/index.css); preload both weights. -->
+    <link rel="preload" href="/fonts/work-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/work-sans-500.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,33 @@
+@import "@peaklab/ui/reset.css";
+
+/* styles-core.css, not styles.css: the latter @imports Work Sans from Google
+   Fonts, and this site self-hosts it (the @font-face rules below), the same
+   setup as peaklab.ai. */
+@import "@peaklab/ui/styles-core.css";
+
+/* The peakLab theme, over the package's tokens. */
+@import "./styles/theme.css";
+
+/* Work Sans, latin subset, the two weights in use (copied from
+   @fontsource/work-sans). Medium is the heaviest weight on the site. */
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/work-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/work-sans-500.woff2") format("woff2");
+}
+
+body {
+  background-color: var(--plu-color-paper);
+  color: var(--plu-text-primary);
+  font-family: var(--plu-font-sans);
+}

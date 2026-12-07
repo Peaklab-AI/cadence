@@ -311,7 +311,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
   return (
     <div className="space-y-4">
       {reportOpen && (
-        <div className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/60 p-2.5">
+        <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5">
           <div className="flex items-center gap-1.5">
             {/* Native date/select inputs, not the custom dropdown Select —
                 their popups are drawn by the OS so they never need to grow
@@ -393,7 +393,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
         <p className="py-8 text-center text-sm text-slate-400">Loading…</p>
       ) : groups.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-10 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 text-slate-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
             <Clock size={20} />
           </div>
           <div>
@@ -403,7 +403,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
         </div>
       ) : allBilledHidden ? (
         <div className="flex flex-col items-center gap-3 py-10 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 text-slate-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
             <Check size={20} />
           </div>
           <div>
@@ -419,18 +419,18 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
           {clientGroups.map((clientGroup) => (
             <div key={clientGroup.clientId} className="space-y-2">
               <div className="flex items-center justify-between gap-2 px-0.5">
-                <p className="truncate text-sm font-semibold text-slate-900">{clientGroup.clientName}</p>
+                <p className="truncate text-sm font-medium text-slate-900">{clientGroup.clientName}</p>
                 {clientGroup.unbilledTotals.length > 0 && (
                   <div className="flex shrink-0 flex-col items-end gap-1">
                     {clientGroup.unbilledTotals.map((total) => (
                       <div key={total.currency} className="flex items-center gap-1.5">
-                        <span className="text-sm font-semibold tabular-nums text-slate-900">
+                        <span className="text-sm font-medium tabular-nums text-slate-900">
                           {formatCurrency(total.amount, total.currency)}
                         </span>
                         <button
                           type="button"
                           onClick={() => openClientEditor(clientGroup, total.currency)}
-                          className="whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
+                          className="whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
                         >
                           Mark billed
                         </button>
@@ -485,7 +485,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                           type="button"
                           onClick={() => handleMarkClientBilled(clientGroup, currency)}
                           disabled={busy || selectedPeriods.size === 0}
-                          className="shrink-0 whitespace-nowrap rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-50"
+                          className="shrink-0 whitespace-nowrap rounded-lg cta-ink px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50"
                         >
                           Mark {selectedPeriods.size} billed
                         </button>
@@ -493,7 +493,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                           type="button"
                           onClick={closeClientEditor}
                           disabled={busy}
-                          className="shrink-0 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600 disabled:opacity-50"
+                          className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600 disabled:opacity-50"
                           aria-label="Cancel"
                         >
                           <X size={14} />
@@ -509,11 +509,11 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                   if (!project) return null;
                   const unbilledTotal = summarizeUnbilledTotal(group, project);
                   return (
-                    <div key={group.projectId} className="rounded-xl border border-slate-100 bg-slate-50/60 p-2">
+                    <div key={group.projectId} className="rounded-xl border border-slate-200 bg-slate-50 p-2">
                       <div className="flex items-center justify-between gap-2 px-0.5">
                         <p className="truncate text-sm font-medium text-slate-700">{group.projectName}</p>
                         <div className="shrink-0 text-right">
-                          <span className="block text-sm font-semibold tabular-nums text-slate-900">
+                          <span className="block text-sm font-medium tabular-nums text-slate-900">
                             {unbilledTotal.display}
                           </span>
                           {unbilledTotal.amount !== null && (
@@ -544,7 +544,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                             return (
                               <div
                                 key={key}
-                                className={`flex flex-col gap-1 px-1 py-1 ${isSelected ? "rounded-lg bg-brand/5" : ""}`}
+                                className={`flex flex-col gap-1 px-1 py-1 ${isSelected ? "rounded-lg bg-brand-soft" : ""}`}
                               >
                                 <div className="flex items-center gap-2">
                                   {inSelectionScope && (
@@ -595,7 +595,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                         type="button"
                                         onClick={() => handleSaveBilled(project.id, period.periodStartKey)}
                                         disabled={isBusy}
-                                        className="shrink-0 rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-50"
+                                        className="shrink-0 rounded-lg cta-ink px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50"
                                       >
                                         Save
                                       </button>
@@ -603,7 +603,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                         type="button"
                                         onClick={closeEditor}
                                         disabled={isBusy}
-                                        className="shrink-0 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600 disabled:opacity-50"
+                                        className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600 disabled:opacity-50"
                                         aria-label="Cancel"
                                       >
                                         <X size={14} />
@@ -612,7 +612,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                         type="button"
                                         onClick={() => handleUnmarkBilled(project.id, period.periodStartKey)}
                                         disabled={isBusy}
-                                        className="shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-50 disabled:opacity-50"
+                                        className="shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-50 disabled:opacity-50"
                                       >
                                         Unmark
                                       </button>
@@ -672,7 +672,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                   onClick={() => toggleExpanded(key)}
                                   aria-label={isExpanded ? "Collapse" : "Expand"}
                                   aria-expanded={isExpanded}
-                                  className="shrink-0 rounded-full p-0.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
+                                  className="shrink-0 rounded-lg p-0.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
                                 >
                                   {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                                 </button>
@@ -730,7 +730,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                     return (
                                       <div
                                         key={dayKeyFull}
-                                        className={`flex flex-col gap-1 py-0.5 ${daySelected ? "rounded-lg bg-brand/5" : ""}`}
+                                        className={`flex flex-col gap-1 py-0.5 ${daySelected ? "rounded-lg bg-brand-soft" : ""}`}
                                       >
                                         <div className="flex items-center gap-2">
                                           {!day.billed && inClientEditScope && (
@@ -777,7 +777,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                                 type="button"
                                                 onClick={() => handleSaveBilled(project.id, day.dayKey)}
                                                 disabled={dayIsBusy}
-                                                className="shrink-0 rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-50"
+                                                className="shrink-0 rounded-lg cta-ink px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50"
                                               >
                                                 Save
                                               </button>
@@ -785,7 +785,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                                 type="button"
                                                 onClick={closeEditor}
                                                 disabled={dayIsBusy}
-                                                className="shrink-0 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600 disabled:opacity-50"
+                                                className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-600 disabled:opacity-50"
                                                 aria-label="Cancel"
                                               >
                                                 <X size={14} />
@@ -794,7 +794,7 @@ export function HistoryPanel({ clients, projects, onOpenLog, showBilled, onShowB
                                                 type="button"
                                                 onClick={() => handleUnmarkBilled(project.id, day.dayKey)}
                                                 disabled={dayIsBusy}
-                                                className="shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-50 disabled:opacity-50"
+                                                className="shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-50 disabled:opacity-50"
                                               >
                                                 Unmark
                                               </button>

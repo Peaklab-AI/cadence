@@ -14,7 +14,7 @@ export function Articles() {
         canonical="/articles"
       />
 
-      <Container size="max">
+      <Container size="max" gutter>
         <SectionHeader title="Articles" subtitle="Notes on time tracking, billing, and building small software." />
 
         <div className={styles.grid}>

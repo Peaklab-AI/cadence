@@ -4,8 +4,12 @@ import { CopyIcon, CheckIcon } from "./icons";
 
 const INSTALL_COMMAND = "curl -fsSL https://cadence.peaklab.ai/install.sh | bash";
 
-/** Terminal-style pill with a copy-to-clipboard button; mirrors the previous vanilla-JS behavior 1:1. */
-export function InstallCommand() {
+/**
+ * Terminal-style command with a copy-to-clipboard button. `tone="dark"` is
+ * for the ink hero: an outline in paper over the band, so the band stays the
+ * only dark surface there.
+ */
+export function InstallCommand({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -25,7 +29,7 @@ export function InstallCommand() {
   }
 
   return (
-    <div className={styles.pill} role="group" aria-label="Install command">
+    <div className={styles.pill} data-tone={tone} role="group" aria-label="Install command">
       <span className={styles.prompt} aria-hidden="true">
         $
       </span>

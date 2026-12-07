@@ -9,7 +9,7 @@ interface SegmentedControlProps<T extends string> {
 
 export function SegmentedControl<T extends string>({ options, value, onChange, disabled }: SegmentedControlProps<T>) {
   return (
-    <div className="flex gap-1 rounded-lg bg-accent-subtle p-1">
+    <div className="flex gap-1 rounded-control bg-slate-100 p-1">
       {options.map((option) => (
         <button
           key={option.value}
@@ -17,8 +17,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, d
           disabled={disabled}
           onClick={() => onChange(option.value)}
           className={cn(
-            "flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-            value === option.value ? "bg-white text-brand shadow-sm" : "text-slate-500 hover:text-slate-700",
+            "flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+            value === option.value ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900",
           )}
         >
           {option.label}

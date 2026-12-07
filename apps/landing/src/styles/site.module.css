@@ -1,0 +1,133 @@
+/* The site's shared pieces, ported from peaklab.ai (the agency repo's
+   src/styles/site.module.css): full-width bands of white paper parted by
+   hairlines, a section's intro marked by a square in the logo's gradient,
+   and the accent-soft icon tile. Section CSS Modules lay these out; they
+   don't restyle them. */
+
+/* ---- Bands ---- */
+
+.band {
+  padding-block: var(--site-band);
+  background-color: var(--plu-color-paper);
+  color: var(--plu-text-primary);
+  /* Clear of the sticky header when an anchor scrolls here. */
+  scroll-margin-top: var(--site-header-height);
+}
+
+.ruled {
+  border-top: 1px solid var(--plu-border-subtle);
+}
+
+/* The band's content: as wide as the window less a gutter, capped on very
+   wide monitors. */
+.column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--plu-container-max) + 2 * var(--site-gutter));
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+.columnNarrow {
+  max-width: calc(var(--plu-container-narrow) + 2 * var(--site-gutter));
+}
+
+/* ---- A section's intro ---- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: var(--site-intro-gap);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--plu-text-tertiary);
+  font-size: var(--plu-size-label);
+  font-weight: var(--plu-weight-medium);
+  line-height: var(--plu-leading-normal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--plu-font-display);
+  font-size: var(--plu-size-h2);
+  font-weight: var(--plu-weight-medium);
+  line-height: var(--plu-leading-snug);
+  letter-spacing: var(--plu-tracking-heading);
+  text-wrap: balance;
+}
+
+.sectionBody {
+  margin: 0;
+  color: var(--plu-text-secondary);
+  font-size: var(--plu-size-body);
+  line-height: var(--plu-leading-normal);
+  text-wrap: pretty;
+}
+
+/* A square in the logo's gradient in the top leading corner of a titled
+   section, against the window's edge and the band's top, marking where the
+   section starts. The title itself carries no mark. */
+.band:has(.sectionTitle) {
+  position: relative;
+}
+
+.band:has(.sectionTitle)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--site-mark);
+  height: var(--site-mark);
+  background-image: var(--site-mark-gradient);
+}
+
+/* A left-aligned intro starts past the square, down and across, with a
+   little air between them. */
+.band:has(.intro) {
+  padding-top: calc(var(--site-mark) + var(--site-mark-gap));
+}
+
+.intro {
+  padding-inline-start: max(0px, calc(var(--site-mark) + 2 * var(--site-mark-gap) - var(--site-gutter)));
+}
+
+/* ---- Icon tile ---- */
+
+/* The accent on accent-soft, one hue for every icon on the site. */
+.iconTile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--plu-radius-lg);
+  background-color: var(--site-accent-soft);
+  color: var(--site-accent);
+}
+
+/* ---- Links ---- */
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--plu-text-secondary);
+  text-decoration: none;
+  transition: color var(--plu-duration-fast) var(--plu-ease-out);
+}
+
+.textLink:hover {
+  color: var(--site-accent);
+}
+
+.textLink:focus-visible {
+  outline: 2px solid var(--plu-focus-outline);
+  outline-offset: 3px;
+  border-radius: var(--plu-radius-xs);
+}

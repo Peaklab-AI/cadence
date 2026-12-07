@@ -164,7 +164,7 @@ export function SettingsScreen() {
     <div className="flex flex-col gap-4">
       <div>
         <FieldLabel>Data folder</FieldLabel>
-        <p className="truncate rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 ring-1 ring-inset ring-slate-200/70">
+        <p className="truncate rounded-control border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-600">
           {settings.dataDir}
         </p>
       </div>
@@ -219,7 +219,7 @@ export function SettingsScreen() {
                     type="button"
                     onClick={handleRemoveLogo}
                     aria-label="Remove logo"
-                    className="rounded-full p-1 text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
+                    className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
                   >
                     <X size={14} />
                   </button>
@@ -247,7 +247,7 @@ export function SettingsScreen() {
                 onChange={(e) => setTitleDraft(e.currentTarget.value)}
                 onBlur={handleTitleBlur}
                 placeholder="Time report"
-                className="w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-sm text-slate-900 ring-1 ring-inset ring-slate-200/70 transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand"
+                className="w-full h-10 rounded-control border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-sm transition-[border-color,box-shadow] duration-100 placeholder:text-slate-500 hover:border-slate-500 focus:border-brand focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               />
             </div>
           </div>

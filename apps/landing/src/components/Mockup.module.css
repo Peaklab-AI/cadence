@@ -32,6 +32,11 @@
   position: relative;
 }
 
+/* On the ink hero each screen lifts off the band. */
+.screen > * {
+  box-shadow: var(--plu-shadow-overlay);
+}
+
 .screen:hover {
   --tilt: 0deg;
   --shift: 0px;
@@ -62,6 +67,80 @@
   --shift: -22px;
   z-index: 1;
   margin-top: calc(-1 * var(--plu-space-10));
+}
+
+/*
+ * Wherever its column is wide enough, the three screens stop stacking and
+ * become one composition, wider than it is tall: the PDF report at the back
+ * on the left, the Tracker card in front at the top right, the History
+ * card in front at the bottom right, overlapping both. Drawn on a fixed
+ * 670 x 450 canvas and scaled down as a whole (zoom) in narrower columns,
+ * so the screens keep their real proportions. The hero's stage names
+ * the container (Hero.module.css).
+ */
+@container hero-stage (min-width: 420px) {
+  .stack {
+    position: relative;
+    display: block;
+    width: 670px;
+    max-width: none;
+    height: 450px;
+    padding: 0;
+    margin-inline: auto;
+  }
+
+  .screen {
+    position: absolute;
+    width: 330px;
+  }
+
+  .screenReport {
+    --tilt: -4deg;
+    --shift: 0px;
+    top: 30px;
+    left: 0;
+    width: 340px;
+    margin-top: 0;
+  }
+
+  .screenTracker {
+    --tilt: 3deg;
+    --shift: 0px;
+    top: 0;
+    right: 0;
+  }
+
+  .screenHistory {
+    --tilt: -1.5deg;
+    --shift: 0px;
+    top: 244px;
+    right: 20px;
+    margin-top: 0;
+  }
+}
+
+@container hero-stage (min-width: 420px) and (max-width: 669px) {
+  .stack {
+    zoom: 0.62;
+  }
+}
+
+@container hero-stage (min-width: 460px) and (max-width: 669px) {
+  .stack {
+    zoom: 0.68;
+  }
+}
+
+@container hero-stage (min-width: 520px) and (max-width: 669px) {
+  .stack {
+    zoom: 0.77;
+  }
+}
+
+@container hero-stage (min-width: 600px) and (max-width: 669px) {
+  .stack {
+    zoom: 0.89;
+  }
 }
 
 .statusRow {
@@ -113,8 +192,9 @@
 }
 
 .statusLabel {
-  font-family: var(--plu-font-mono);
-  font-size: var(--plu-size-caption);
+  font-family: var(--plu-font-sans);
+  font-size: var(--plu-size-label);
+  font-weight: var(--plu-weight-medium);
   letter-spacing: var(--plu-tracking-label);
   text-transform: uppercase;
   color: var(--plu-text-secondary);
@@ -128,10 +208,11 @@
 }
 
 .timer {
-  font-family: var(--plu-font-mono);
+  font-family: var(--plu-font-display);
   font-variant-numeric: tabular-nums;
-  font-size: var(--plu-size-h3);
-  font-weight: var(--plu-weight-semibold);
+  font-size: 2rem;
+  font-weight: var(--plu-weight-medium);
+  letter-spacing: -0.02em;
   color: var(--plu-text-primary);
 }
 

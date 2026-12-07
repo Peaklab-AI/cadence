@@ -498,7 +498,7 @@ function resolvePadding(padding) {
 }
 
 // src/components/Text/Text.module.css
-var Text_default = {"base": "base__Text", "body": "body__Text", "lead": "lead__Text", "small": "small__Text", "muted": "muted__Text", "pretty": "pretty__Text"};
+var Text_default = {"base": "base__Text", "body": "body__Text", "lead": "lead__Text", "small": "small__Text", "muted": "muted__Text", "pretty": "pretty__Text", "balance": "balance__Text"};
 
 // src/components/Text/Text.tsx
 var Text = import_react6.default.forwardRef(
@@ -516,6 +516,7 @@ var Text = import_react6.default.forwardRef(
           Text_default.base,
           activeVariant !== "none" && Text_default[activeVariant],
           wrap === "pretty" && Text_default.pretty,
+          wrap === "balance" && Text_default.balance,
           className
         ),
         style: { ...resolvePadding(padding), ...style },
@@ -678,40 +679,39 @@ var Select_default2 = Select;
 var import_react8 = __toESM(require("react"), 1);
 
 // src/components/Logo/Logo.module.css
-var Logo_default = {"wrapper": "wrapper__Logo", "iconWrap": "iconWrap__Logo", "svg": "svg__Logo", "wordmark": "wordmark__Logo", "peak": "peak__Logo", "peakLight": "peakLight__Logo", "lab": "lab__Logo", "labLight": "labLight__Logo", "srOnly": "srOnly__Logo"};
-
-// src/components/Logo/wordmarkPaths.ts
-var WORDMARK_VIEWBOX_WIDTH = 8074.66;
-var WORDMARK_VIEWBOX_HEIGHT = 2478;
-var WORDMARK_ASCENDER = 1984;
-var WORDMARK_UNITS_PER_EM = 2048;
-var PEAK_GLYPHS = [
-  { d: "M138 -418V1118H392V933H409Q429 973 466.0 1019.0Q503 1065 566.5 1098.5Q630 1132 729 1132Q859 1132 963.0 1066.0Q1067 1000 1128.5 871.5Q1190 743 1190 557Q1190 373 1130.0 244.0Q1070 115 965.5 47.5Q861 -20 728 -20Q633 -20 569.0 12.5Q505 45 467.0 91.0Q429 137 409 177H398V-418ZM658 194Q745 194 804.0 241.5Q863 289 893.0 371.5Q923 454 923 558Q923 662 893.5 743.5Q864 825 805.0 871.5Q746 918 658 918Q572 918 513.0 873.0Q454 828 423.5 747.5Q393 667 393 558Q393 449 423.5 367.0Q454 285 513.5 239.5Q573 194 658 194Z", x: 0 },
-  { d: "M632 -23Q463 -23 341.5 48.0Q220 119 154.5 248.0Q89 377 89 552Q89 725 153.5 855.0Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099.0Q902 1066 973.5 997.0Q1045 928 1085.5 821.5Q1126 715 1126 568V486H212V663H997L875 611Q875 705 846.0 776.5Q817 848 759.5 888.0Q702 928 616 928Q530 928 470.0 887.5Q410 847 378.5 779.5Q347 712 347 629V507Q347 401 383.0 328.0Q419 255 484.0 218.0Q549 181 635 181Q692 181 738.5 197.5Q785 214 819.0 246.5Q853 279 870 326L1109 277Q1082 187 1017.0 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z", x: 1232.94 },
-  { d: "M450 -23Q344 -23 259.0 15.5Q174 54 125.0 129.0Q76 204 76 314Q76 409 111.5 471.0Q147 533 207.5 570.0Q268 607 344.0 626.0Q420 645 502 653Q599 664 660.0 672.0Q721 680 749.5 698.0Q778 716 778 754V759Q778 814 756.0 852.5Q734 891 690.5 911.5Q647 932 583 932Q518 932 470.5 912.0Q423 892 393.0 860.0Q363 828 349 791L108 840Q141 939 210.0 1003.5Q279 1068 374.5 1100.0Q470 1132 582 1132Q661 1132 741.5 1113.5Q822 1095 889.0 1051.0Q956 1007 997.0 933.0Q1038 859 1038 747V0H789V154H779Q754 107 710.5 66.5Q667 26 602.5 1.5Q538 -23 450 -23ZM517 170Q598 170 656.5 202.0Q715 234 747.5 286.5Q780 339 780 401V533Q767 523 736.5 514.0Q706 505 668.5 498.0Q631 491 594.5 486.0Q558 481 533 478Q475 470 428.0 452.0Q381 434 354.5 401.5Q328 369 328 317Q328 269 352.5 236.5Q377 204 419.5 187.0Q462 170 517 170Z", x: 2398.89 },
-  { d: "M376 352V667H417L820 1118H1125L631 567H577ZM138 0V1490H398V0ZM839 0 473 509 649 693 1151 0Z", x: 3529.83 }
-];
-var LAB_GLYPHS = [
-  { d: "M197 0V1490H340V127H1048V0Z", x: 4650.78 },
-  { d: "M465 -25Q363 -25 279.5 14.0Q196 53 146.5 129.0Q97 205 97 313Q97 396 128.0 452.5Q159 509 217.0 545.5Q275 582 353.5 603.0Q432 624 527 636Q620 648 685.0 656.5Q750 665 784.5 684.0Q819 703 819 745V771Q819 846 788.5 900.0Q758 954 699.5 983.0Q641 1012 557 1012Q478 1012 418.0 987.5Q358 963 318.5 923.5Q279 884 259 837L129 881Q166 972 233.0 1027.0Q300 1082 384.0 1107.5Q468 1133 554 1133Q620 1133 690.0 1115.5Q760 1098 820.0 1056.5Q880 1015 917.0 942.5Q954 870 954 759V0H821V177H811Q787 126 740.0 79.5Q693 33 624.5 4.0Q556 -25 465 -25ZM485 96Q587 96 662.0 141.0Q737 186 778.0 262.0Q819 338 819 429V588Q804 574 770.0 563.0Q736 552 692.5 544.0Q649 536 605.0 530.0Q561 524 528 520Q435 509 368.5 484.0Q302 459 267.5 416.0Q233 373 233 307Q233 240 266.0 193.0Q299 146 356.0 121.0Q413 96 485 96Z", x: 5761.72 },
-  { d: "M661 -24Q561 -24 492.5 12.5Q424 49 382.5 103.0Q341 157 318 209H303V0H171V1490H307V903H318Q340 954 381.5 1007.0Q423 1060 490.5 1096.5Q558 1133 661 1133Q798 1133 901.0 1061.0Q1004 989 1062.0 859.0Q1120 729 1120 556Q1120 382 1062.5 251.5Q1005 121 902.0 48.5Q799 -24 661 -24ZM643 99Q753 99 828.5 160.0Q904 221 943.5 325.0Q983 429 983 557Q983 685 944.0 787.5Q905 890 829.0 950.0Q753 1010 643 1010Q535 1010 459.5 952.0Q384 894 344.5 792.0Q305 690 305 557Q305 424 345.0 320.5Q385 217 460.5 158.0Q536 99 643 99Z", x: 6841.66 }
-];
+var Logo_default = {"wrapper": "wrapper__Logo", "iconWrap": "iconWrap__Logo", "svg": "svg__Logo", "wordmark": "wordmark__Logo", "wordmarkLight": "wordmarkLight__Logo", "wordmarkMono": "wordmarkMono__Logo"};
 
 // src/components/Logo/Logo.tsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
-var WORDMARK_HEIGHT_RATIO = 0.75 * (WORDMARK_VIEWBOX_HEIGHT / WORDMARK_UNITS_PER_EM);
+var WORDMARK_SIZE_RATIO = 0.75;
+var WORDMARK_LIFT_RATIO = 1 / 60;
+var WORDMARK_GAP_RATIO = 0.22;
+function wordmarkMetrics(height) {
+  const size = Math.round(height * WORDMARK_SIZE_RATIO);
+  const centred = (height - size) / 2;
+  const shift = Math.round(centred - height * WORDMARK_LIFT_RATIO) - centred;
+  const gap = Math.round(height * WORDMARK_GAP_RATIO);
+  return { size, shift, gap };
+}
 var Logo = import_react8.default.forwardRef(
   ({ variant = "lockup-light", height = 30 }, ref) => {
+    const uid = import_react8.default.useId().replace(/[^a-zA-Z0-9_-]/g, "");
+    const leftId = `logo-left-${uid}`;
+    const rightId = `logo-right-${uid}`;
+    const shadowId = `logo-shadow-${uid}`;
     const showText = variant === "lockup-light" || variant === "lockup-dark" || variant === "lockup-mono";
     const onDarkText = variant === "lockup-dark";
     const mono = variant === "lockup-mono" || variant === "mark-mono";
     const paper = variant === "mark-paper";
     const onDarkShadow = variant === "lockup-dark" || variant === "mark-paper";
-    const strokeLeft = paper ? "var(--plu-color-paper)" : mono ? "var(--plu-color-ink)" : "url(#c-left)";
-    const strokeRight = paper ? "var(--plu-color-paper)" : mono ? "var(--plu-color-ink)" : "url(#c-right)";
+    const strokeLeft = paper ? "var(--plu-color-paper)" : mono ? "var(--plu-color-ink)" : `url(#${leftId})`;
+    const strokeRight = paper ? "var(--plu-color-paper)" : mono ? "var(--plu-color-ink)" : `url(#${rightId})`;
+    const wordmark = wordmarkMetrics(height);
     const wrapperStyle = {
       "--logo-height": `${height}px`,
-      "--wordmark-height": `${height * WORDMARK_HEIGHT_RATIO}px`
+      "--wordmark-size": `${wordmark.size}px`,
+      "--wordmark-shift": `${wordmark.shift}px`,
+      "--wordmark-gap": `${wordmark.gap}px`
     };
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { ref, className: Logo_default.wrapper, style: wrapperStyle, children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: Logo_default.iconWrap, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
@@ -726,7 +726,7 @@ var Logo = import_react8.default.forwardRef(
               /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                 "linearGradient",
                 {
-                  id: "c-left",
+                  id: leftId,
                   x1: "6",
                   y1: "24",
                   x2: "16",
@@ -741,7 +741,7 @@ var Logo = import_react8.default.forwardRef(
               /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                 "linearGradient",
                 {
-                  id: "c-right",
+                  id: rightId,
                   x1: "16",
                   y1: "6",
                   x2: "26",
@@ -756,7 +756,7 @@ var Logo = import_react8.default.forwardRef(
               /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                 "filter",
                 {
-                  id: "c-shadow",
+                  id: shadowId,
                   x: "-10",
                   y: "-10",
                   width: "52",
@@ -781,7 +781,7 @@ var Logo = import_react8.default.forwardRef(
                 {
                   d: "M 6 24 Q 13 19 16 6",
                   stroke: strokeLeft,
-                  filter: "url(#c-shadow)"
+                  filter: `url(#${shadowId})`
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
@@ -789,43 +789,25 @@ var Logo = import_react8.default.forwardRef(
                 {
                   d: "M 16 6 Q 19 19 26 24",
                   stroke: strokeRight,
-                  filter: "url(#c-shadow)"
+                  filter: `url(#${shadowId})`
                 }
               )
             ] })
           ]
         }
       ) }),
-      showText && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-          "svg",
-          {
-            viewBox: `0 0 ${WORDMARK_VIEWBOX_WIDTH} ${WORDMARK_VIEWBOX_HEIGHT}`,
-            className: Logo_default.wordmark,
-            "aria-hidden": "true",
-            focusable: "false",
-            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("g", { transform: `translate(0 ${WORDMARK_ASCENDER}) scale(1 -1)`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("g", { className: cx(Logo_default.peak, onDarkText && Logo_default.peakLight), children: PEAK_GLYPHS.map((glyph) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-                "path",
-                {
-                  d: glyph.d,
-                  transform: `translate(${glyph.x} 0)`
-                },
-                glyph.x
-              )) }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("g", { className: cx(Logo_default.lab, onDarkText && Logo_default.labLight), children: LAB_GLYPHS.map((glyph) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-                "path",
-                {
-                  d: glyph.d,
-                  transform: `translate(${glyph.x} 0)`
-                },
-                glyph.x
-              )) })
-            ] })
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: Logo_default.srOnly, children: "peakLab" })
-      ] })
+      showText && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        "span",
+        {
+          className: cx(
+            Logo_default.wordmark,
+            onDarkText && Logo_default.wordmarkLight,
+            variant === "lockup-mono" && Logo_default.wordmarkMono
+          ),
+          translate: "no",
+          children: "peakLab"
+        }
+      )
     ] });
   }
 );
@@ -836,7 +818,7 @@ var Logo_default2 = Logo;
 var import_react9 = __toESM(require("react"), 1);
 
 // src/components/Title/Title.module.css
-var Title_default = {"base": "base__Title", "hero": "hero__Title", "subhero": "subhero__Title", "section": "section__Title", "subsection": "subsection__Title", "card": "card__Title", "subtitle": "subtitle__Title", "item": "item__Title", "micro": "micro__Title", "none": "none__Title", "pretty": "pretty__Title"};
+var Title_default = {"base": "base__Title", "hero": "hero__Title", "subhero": "subhero__Title", "section": "section__Title", "subsection": "subsection__Title", "card": "card__Title", "subtitle": "subtitle__Title", "item": "item__Title", "micro": "micro__Title", "none": "none__Title", "pretty": "pretty__Title", "balance": "balance__Title"};
 
 // src/components/Title/Title.tsx
 var import_jsx_runtime7 = require("react/jsx-runtime");
@@ -861,7 +843,13 @@ var Title = import_react9.default.forwardRef(
       Component,
       {
         ref,
-        className: cx(Title_default.base, variants2[activeVariant], wrap === "pretty" && Title_default.pretty, className),
+        className: cx(
+          Title_default.base,
+          variants2[activeVariant],
+          wrap === "pretty" && Title_default.pretty,
+          wrap === "balance" && Title_default.balance,
+          className
+        ),
         style: { ...resolvePadding(padding), ...style },
         ...props,
         children

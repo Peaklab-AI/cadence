@@ -108,7 +108,7 @@ export function ProjectLogScreen({ project, anchor, onEditEntry, onAddEntry }: P
         <button
           type="button"
           onClick={onAddEntry}
-          className="flex shrink-0 items-center gap-1 rounded-full py-1.5 pl-2 pr-3 text-xs font-medium text-brand transition-colors hover:bg-brand/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="flex shrink-0 items-center gap-1 rounded-lg py-1.5 pl-2 pr-3 text-xs font-medium text-brand transition-colors hover:bg-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <Plus size={14} /> Add entry
         </button>
@@ -125,7 +125,7 @@ export function ProjectLogScreen({ project, anchor, onEditEntry, onAddEntry }: P
         <p className="py-8 text-center text-sm text-slate-400">Loading…</p>
       ) : closedEntries.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-10 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 text-slate-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
             <FileText size={20} />
           </div>
           <div>
@@ -163,7 +163,7 @@ export function ProjectLogScreen({ project, anchor, onEditEntry, onAddEntry }: P
                   </p>
                   {entry.note && <p className="mt-0.5 truncate text-xs text-slate-500">{entry.note}</p>}
                 </div>
-                <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-900">
+                <span className="shrink-0 text-sm font-medium tabular-nums text-slate-900">
                   {formatDuration(entry.durationSeconds)}
                 </span>
               </button>

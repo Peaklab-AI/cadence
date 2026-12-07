@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { NavBar as PlNavBar } from "@peaklab/ui";
+import { Button } from "@peaklab/ui";
 import { useAppNavigate } from "../lib/nav";
-import { CadenceMark } from "./icons";
+import { CadenceMark, GithubIcon } from "./icons";
 import styles from "./NavBar.module.css";
 
 const GITHUB_URL = "https://github.com/Peaklab-AI/cadence";
@@ -67,61 +67,69 @@ function useSpinOnHover(markRef: React.RefObject<HTMLElement | null>) {
 }
 
 /**
- * Floating NavBar. `onNavigate` branches on the clicked label: PlNavBar
- * already wraps `logo` in its own `<a href="#">` and fires "home" on click
- * (see peaklab-ui's NavBar.tsx) — wrapping `logo` in a second RouterLink
- * here would nest two <a> tags, which is invalid HTML and breaks React's
- * reconciliation of the whole nav (intermittent click failures). In-page
- * anchors (Features/FAQ/Install) go through `useAppNavigate` so they work
- * from any route (navigate home first, then scroll, if not already on "/"),
- * "Articles" routes to /articles, and "GitHub" opens the repo. Reserves
- * `--site-nav-height` via ResizeObserver so Hero can clear the fixed bar
- * without a hardcoded offset, same pattern as agency's SiteNavBar.tsx.
+ * The header, as on peaklab.ai: a sticky paper bar under a hairline, in
+ * normal flow. The Cadence mark (spins on hover) and name on the left with
+ * the page links beside it, then GitHub (secondary) and Install (primary,
+ * ink) on the right. In-page anchors go through `useAppNavigate` so they work
+ * from any route (navigate home first, then scroll, if not already on "/").
+ * Below 640px the text links fold away; the two buttons stay.
  */
 export function NavBar() {
-  const headerRef = useRef<HTMLElement>(null);
   const markRef = useRef<HTMLSpanElement>(null);
   const spinHandlers = useSpinOnHover(markRef);
   const goTo = useAppNavigate();
   const location = useLocation();
+  const onArticles = location.pathname.startsWith("/articles");
 
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      document.documentElement.style.setProperty("--site-nav-height", `${entry.target.getBoundingClientRect().height}px`);
-    });
-    observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
+  const link = (label: string, path: string, current = false) => (
+    <a
+      href={path}
+      className={styles.link}
+      aria-current={current ? "page" : undefined}
+      onClick={(event) => {
+        event.preventDefault();
+        goTo(path);
+      }}
+    >
+      {label}
+    </a>
+  );
 
   return (
-    <PlNavBar
-      ref={headerRef}
-      floating
-      logo={
-        <span className={styles.logo} onMouseEnter={spinHandlers.onMouseEnter} onMouseLeave={spinHandlers.onMouseLeave}>
+    <header className={styles.header}>
+      <div className={styles.bar}>
+        <a
+          href="/"
+          className={styles.logo}
+          onClick={(event) => {
+            event.preventDefault();
+            goTo("/");
+          }}
+          onMouseEnter={spinHandlers.onMouseEnter}
+          onMouseLeave={spinHandlers.onMouseLeave}
+        >
           <span className={styles.mark} ref={markRef}>
             <CadenceMark size={28} />
           </span>
           Cadence
-        </span>
-      }
-      items={["Features", "FAQ", "Articles", "Install"]}
-      active={location.pathname.startsWith("/articles") ? "Articles" : undefined}
-      ctaLabel="Install"
-      ctaTarget="Install"
-      secondaryLabel="GitHub"
-      secondaryTarget="GitHub"
-      onNavigate={(target) => {
-        if (target === "home") goTo("/");
-        else if (target === "Features") goTo("/#features");
-        else if (target === "FAQ") goTo("/#faq");
-        else if (target === "Install") goTo("/#install");
-        else if (target === "Articles") goTo("/articles");
-        else if (target === "GitHub") window.open(GITHUB_URL, "_blank", "noopener");
-      }}
-    />
+        </a>
+
+        <nav className={styles.links} aria-label="Main">
+          {link("Features", "/#features")}
+          {link("FAQ", "/#faq")}
+          {link("Articles", "/articles", onArticles)}
+        </nav>
+
+        <div className={styles.actions}>
+          <Button variant="secondary" size="sm" href={GITHUB_URL} target="_blank" rel="noopener">
+            <GithubIcon size={16} />
+            GitHub
+          </Button>
+          <Button variant="primary" size="sm" onClick={() => goTo("/#install")}>
+            Install
+          </Button>
+        </div>
+      </div>
+    </header>
   );
 }

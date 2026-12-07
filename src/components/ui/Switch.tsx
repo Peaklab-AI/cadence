@@ -16,7 +16,7 @@ export function Switch({ checked, onChange, label, className }: SwitchProps) {
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={cn(
-        "flex items-center gap-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
+        "flex items-center gap-2 rounded-full focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
         className,
       )}
     >
@@ -24,10 +24,10 @@ export function Switch({ checked, onChange, label, className }: SwitchProps) {
       <span
         className={cn(
           "flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors",
-          checked ? "bg-brand justify-end" : "bg-slate-200 justify-start",
+          checked ? "bg-brand justify-end" : "bg-slate-300 justify-start",
         )}
       >
-        <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 30 }} className="h-4 w-4 rounded-full bg-white shadow-sm" />
+        <motion.span layout transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }} className="h-4 w-4 rounded-full bg-white shadow-sm" />
       </span>
     </button>
   );
